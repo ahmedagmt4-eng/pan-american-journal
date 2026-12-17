@@ -1,6 +1,6 @@
 const header = `
 <div class="utility"><div class="wrap utility-in">
-  <a class="open-access-link" href="about.html" aria-label="Open Access information"><span class="oa-mark" aria-hidden="true">a</span><span>OPEN ACCESS</span></a>
+  <a class="open-access-link" href="about.html" aria-label="Open Access information"><svg class="oa-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M8 11V7.5a6 6 0 0 1 11.7-1.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="5" y="11" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="14" cy="17.5" r="2" fill="currentColor"/><path d="M14 19.5v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>OPEN ACCESS</span></a>
   <div class="language-switch" role="group" aria-label="Select language">
     <button type="button" class="language-choice" data-lang="es" aria-pressed="false">Español</button>
     <span class="language-divider">|</span>
