@@ -59,3 +59,9 @@
  .language-switch{margin-left:8px!important;gap:7px!important;font-size:11px!important}
  .search-btn{margin-left:auto!important}
 }
+
+/* Final Open Access logo proportions: text-lock-text, compact and separated from language controls */
+.open-access-link{display:flex!important;align-items:center!important;flex:0 0 auto!important;margin-right:16px!important;gap:0!important}
+.open-access-logo{display:block!important;width:104px!important;height:27px!important;max-width:104px!important;overflow:visible!important}
+.language-switch{margin-left:0!important;gap:8px!important;white-space:nowrap!important}
+@media(max-width:700px){.utility-in{gap:10px!important}.open-access-link{margin-right:16px!important}.open-access-logo{width:96px!important;height:25px!important;max-width:96px!important}.language-switch{margin-left:0!important;gap:7px!important;font-size:11px!important}.search-btn{margin-left:auto!important}}
