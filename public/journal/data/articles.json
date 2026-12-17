@@ -11,7 +11,7 @@
     "doi": "",
     "pdf": "",
     "status": "AVAILABLE",
-    "article_type": "Focused narrative review",
+    "article_type": "Review Article",
     "language": "English",
     "keywords": [
       "Food safety",
@@ -23,7 +23,20 @@
       "Risk-based regulation"
     ],
     "source_url": "",
-    "note": "Article record added; PDF file and DOI are pending repository upload and DOI registration."
+    "note": "Article metadata page is available. The full-text PDF is not yet hosted; DOI has not been registered.",
+    "author_details": [
+      {
+        "name": "Fawaz Ayad Eid Almohammadi",
+        "role": "Principal Investigator | Public Health Specialist",
+        "affiliation": "Department of Public Health, King Fahd Hospital, Madinah; Madinah Health Cluster, Saudi Arabia"
+      },
+      {
+        "name": "Saleh Muqbil Alahmadi",
+        "role": "First Research Assistant | Public Health Technician",
+        "affiliation": "Department of Public Health, King Fahd Hospital, Madinah; Madinah Health Cluster, Saudi Arabia"
+      }
+    ],
+    "publication_date": "2025"
   },
   {
     "id": "rpsp-2026-102",
