@@ -1,15 +1,40 @@
 const header = `
-<div class="utility"><div class="wrap utility-in"><span class="open-access">OPEN ACCESS</span><span class="langs"><a href="#">Español</a><a href="#">English</a></span><button class="search-btn" aria-label="Search" id="searchToggle">⌕</button></div></div>
+<div class="utility"><div class="wrap utility-in">
+  <a class="open-access-link" href="about.html" aria-label="Open Access information"><span class="oa-mark" aria-hidden="true">a</span><span>OPEN ACCESS</span></a>
+  <div class="language-switch" role="group" aria-label="Select language">
+    <button type="button" class="language-choice" data-lang="es" aria-pressed="false">Español</button>
+    <span class="language-divider">|</span>
+    <button type="button" class="language-choice active" data-lang="en" aria-pressed="true">English</button>
+  </div>
+  <button class="search-btn" aria-label="Search" id="searchToggle">⌕</button>
+</div></div>
 <header class="official-head"><div class="wrap official-head-in"><a class="official-brand" href="index.html"><img src="https://journal.paho.org/themes/paho/images/logo-en.png" alt="Pan American Journal of Public Health"></a><button class="toggle" id="menuToggle">☰ Menu</button></div></header>
 <div id="siteSearch" class="site-search"><div class="wrap"><input id="globalSearchInput" type="search" placeholder="Search articles, authors or DOI"><button id="globalSearchButton">Search</button></div></div>
-<nav><div class="wrap nav"><a href="index.html">Home</a><a href="about.html">About</a><a href="editorial-board.html">Editorial Board</a><a href="current-issue.html">Current Issue</a><a href="archives.html">Issues</a><a href="authors.html">Authors</a><a href="reviewers.html">Reviewers</a><a href="ethics.html">Publication Ethics</a><a href="contact.html">Contact</a></div></nav>`;
+<nav><div class="wrap nav"><a href="index.html" data-i18n="home">Home</a><a href="about.html" data-i18n="about">About</a><a href="editorial-board.html" data-i18n="editorial">Editorial Board</a><a href="current-issue.html" data-i18n="current">Current Issue</a><a href="archives.html" data-i18n="issues">Issues</a><a href="authors.html" data-i18n="authors">Authors</a><a href="reviewers.html" data-i18n="reviewers">Reviewers</a><a href="ethics.html" data-i18n="ethics">Publication Ethics</a><a href="contact.html" data-i18n="contact">Contact</a></div></nav>`;
 const footer = `<footer class="paho-footer"><div class="wrap footer-grid"><div class="footer-resources"><h3>Resources</h3><a href="archives.html">Journal Archives</a><a href="authors.html">Information for Authors</a><a href="reviewers.html">Information for Reviewers</a><a href="ethics.html">Publication Ethics</a><a href="about.html">About the Journal</a><a href="contact.html">Contact</a></div><div class="footer-policy"><h3>Policies</h3><a href="ethics.html">Editorial policies</a><a href="ethics.html">Peer review process</a><a href="ethics.html">Open access policy</a><a href="ethics.html">Privacy policy</a><a href="contact.html">Permissions</a><a href="contact.html">Contact</a></div><div class="footer-brand"><div class="paho-wordmark">PAHO</div><p>Pan American Health Organization<br>Regional Office for the Americas</p><div class="footer-social" aria-label="Social media">𝕏　f　◎　▶　in　◉</div></div></div><div class="wrap footer-bottom"><p>Pan American Journal of Public Health (PAJPH)</p><p>Regional scientific publication · © ${new Date().getFullYear()} Journal website</p></div></footer>`;
+
+function setHeaderLanguage(lang){
+  const es = lang === 'es';
+  const labels = es
+    ? {home:'Inicio',about:'Acerca de',editorial:'Consejo editorial',current:'Número actual',issues:'Números',authors:'Autores',reviewers:'Revisores',ethics:'Ética de publicación',contact:'Contacto',search:'Buscar artículos, autores o DOI',searchBtn:'Buscar',menu:'☰ Menú'}
+    : {home:'Home',about:'About',editorial:'Editorial Board',current:'Current Issue',issues:'Issues',authors:'Authors',reviewers:'Reviewers',ethics:'Publication Ethics',contact:'Contact',search:'Search articles, authors or DOI',searchBtn:'Search',menu:'☰ Menu'};
+  document.querySelectorAll('[data-i18n]').forEach(el=>{const key=el.getAttribute('data-i18n');if(labels[key])el.textContent=labels[key]});
+  const input=document.getElementById('globalSearchInput');if(input)input.placeholder=labels.search;
+  const searchBtn=document.getElementById('globalSearchButton');if(searchBtn)searchBtn.textContent=labels.searchBtn;
+  const menuBtn=document.getElementById('menuToggle');if(menuBtn)menuBtn.textContent=labels.menu;
+  document.querySelectorAll('.language-choice').forEach(btn=>{const active=btn.dataset.lang===lang;btn.classList.toggle('active',active);btn.setAttribute('aria-pressed',String(active))});
+  document.documentElement.lang=lang;
+  try{localStorage.setItem('pajph-language',lang)}catch(e){}
+}
+
 async function articles(){try{const r=await fetch('data/articles.json');if(!r.ok)throw new Error('HTTP '+r.status);return await r.json()}catch(e){console.error('Article data could not be loaded',e);return []}}
 function esc(s){return String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
 function published(a){return !String(a.status||'').toUpperCase().includes('DEMO')&&!String(a.id||'').startsWith('demo-')&&a.title}
 function card(a){return `<article class="card"><small>${esc(a.year||'')}${a.volume?' · Vol. '+esc(a.volume):''}${a.issue?' · No. '+esc(a.issue):''}</small><h3><a href="article.html?id=${encodeURIComponent(a.id)}">${esc(a.title)}</a></h3><p class="authors">${esc(a.authors)}</p><p>${esc(a.abstract||'')}</p><p class="muted">${a.pages?'Pages: '+esc(a.pages):''}${a.doi?' · DOI: '+esc(a.doi):''}</p><a class="download" href="article.html?id=${encodeURIComponent(a.id)}">Article details →</a>${a.pdf?' · <a class="download" href="'+esc(a.pdf)+'" target="_blank" rel="noopener">Full text PDF</a>':''}${a.source_url?' · <a class="download" href="'+esc(a.source_url)+'" target="_blank" rel="noopener">Official journal page</a>':''}</article>`}
 document.addEventListener('DOMContentLoaded',async()=>{
  const h=document.getElementById('header');if(h)h.innerHTML=header;
+ const savedLanguage=(()=>{try{return localStorage.getItem('pajph-language')}catch(e){return null}})()||'en';setHeaderLanguage(savedLanguage);
+ document.querySelectorAll('.language-choice').forEach(btn=>btn.addEventListener('click',()=>setHeaderLanguage(btn.dataset.lang)));
  const f=document.getElementById('footer');if(f)f.innerHTML=footer;
  document.getElementById('searchToggle')?.addEventListener('click',()=>document.getElementById('siteSearch')?.classList.toggle('visible'));
  document.getElementById('menuToggle')?.addEventListener('click',()=>document.querySelector('nav')?.classList.toggle('open'));
