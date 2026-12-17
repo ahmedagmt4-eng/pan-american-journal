@@ -19,3 +19,16 @@
 
 /* Article detail author metadata */
 .article-authors-list{display:grid;gap:12px;margin:20px 0 16px}.author-block{padding:12px 14px;border-left:3px solid #1499b9;background:#f4f8fa}.author-block strong{display:block;color:#17445a;font-size:16px}.author-block div{font-size:13px;color:#35798d;margin-top:3px}.author-block p{margin:5px 0 0;font-size:13px;line-height:1.55;color:#4b5c64}.article-kicker{color:#138eaa;font-weight:700;text-transform:uppercase;letter-spacing:.06em;font-size:12px}.article-publication-meta{color:#60717a;font-size:13px;margin:12px 0 18px}.article-actions{display:flex;gap:10px;flex-wrap:wrap;margin:16px 0 24px}.article-section{border-top:1px solid #d7e2e7;padding-top:16px;margin-top:20px}.article-section h2{color:#168eaa;font-size:18px;margin:0 0 10px}.article-dl{display:grid;grid-template-columns:minmax(120px,180px) 1fr;gap:8px 16px}.article-dl dt{font-weight:700;color:#43545d}.article-dl dd{margin:0;color:#53636b}@media(max-width:700px){.article-dl{grid-template-columns:1fr;gap:3px}.article-dl dd{margin-bottom:8px}}
+
+
+/* Open Access masthead utility bar and bilingual navigation */
+.utility-in{height:38px;gap:18px}
+.open-access-link{display:inline-flex;align-items:center;gap:6px;color:#9b6b19;text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.35px}
+.oa-mark{width:19px;height:19px;border:2px solid #d99a2b;border-radius:50%;display:inline-grid;place-items:center;color:#d99a2b;font-family:Georgia,serif;font-size:15px;font-weight:700;line-height:1}
+.language-switch{display:flex;align-items:center;gap:7px;font-size:12px}
+.language-choice{appearance:none;border:0;background:transparent;padding:2px 0;color:#68757b;font:inherit;cursor:pointer}
+.language-choice:hover,.language-choice.active{color:#163d59}
+.language-choice.active{font-weight:700}
+.language-divider{color:#c6cdd0}
+.search-btn{margin-left:2px}
+@media(max-width:700px){.utility-in{height:34px;gap:10px}.open-access-link{font-size:9px}.oa-mark{width:17px;height:17px}.language-switch{font-size:11px}.search-btn{margin-left:0}}
