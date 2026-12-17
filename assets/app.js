@@ -1,6 +1,6 @@
 const header = `
 <div class="utility"><div class="wrap utility-in">
-  <a class="open-access-link" href="about.html" aria-label="Open Access information"><svg class="oa-mark" viewBox="0 0 28 28" aria-hidden="true" focusable="false"><path d="M8 11V7.5a6 6 0 0 1 11.7-1.8" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><rect x="5" y="11" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="3"/><circle cx="14" cy="17.5" r="2" fill="currentColor"/><path d="M14 19.5v2" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg><span>OPEN ACCESS</span></a>
+  <a class="open-access-link" href="about.html" aria-label="Open Access information"><svg class="open-access-logo" viewBox="0 0 300 92" role="img" aria-label="Open Access" xmlns="http://www.w3.org/2000/svg"><g fill="#f58220"><text x="2" y="62" font-family="Arial,Helvetica,sans-serif" font-size="43" font-weight="800" letter-spacing="1">OPEN</text><text x="187" y="62" font-family="Arial,Helvetica,sans-serif" font-size="43" font-weight="800" letter-spacing="1">ACCESS</text><path d="M108 39V25a22 22 0 0 1 44 0v16h-13V25a9 9 0 0 0-18 0v14z"/><path d="M111 38h39a10 10 0 0 1 10 10v28a10 10 0 0 1-10 10h-39a10 10 0 0 1-10-10V48a10 10 0 0 1 10-10zm19 17a8 8 0 1 0 0 16 8 8 0 0 0 0-16z"/></g></svg></a>
   <div class="language-switch" role="group" aria-label="Select language">
     <button type="button" class="language-choice" data-lang="es" aria-pressed="false">Español</button>
     <span class="language-divider">|</span>
