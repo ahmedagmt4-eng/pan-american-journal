@@ -40,3 +40,16 @@
 .related-item a{display:block;color:#17617f;text-decoration:none;font-size:12px;line-height:1.5}
 .related-item small{display:block;color:#78848a;font-size:10px;margin-top:5px}
 @media(max-width:700px){.article-layout-enhanced{grid-template-columns:1fr;gap:22px}.article-layout-enhanced .article-main h1{font-size:24px}.article-layout-enhanced .article-abstract{padding:16px}.article-layout-enhanced .article-actions{gap:7px}.article-layout-enhanced .article-actions .btn{margin:5px 4px 0 0}}
+
+
+/* Open Access masthead utility bar and bilingual navigation */
+.utility-in{height:38px;gap:18px}
+.open-access-link{display:inline-flex;align-items:center;gap:6px;color:#9b6b19;text-decoration:none;font-size:10px;font-weight:700;letter-spacing:.35px}
+.oa-mark{width:19px;height:19px;border:2px solid #d99a2b;border-radius:50%;display:inline-grid;place-items:center;color:#d99a2b;font-family:Georgia,serif;font-size:15px;font-weight:700;line-height:1}
+.language-switch{display:flex;align-items:center;gap:7px;font-size:12px}
+.language-choice{appearance:none;border:0;background:transparent;padding:2px 0;color:#68757b;font:inherit;cursor:pointer}
+.language-choice:hover,.language-choice.active{color:#163d59}
+.language-choice.active{font-weight:700}
+.language-divider{color:#c6cdd0}
+.search-btn{margin-left:2px}
+@media(max-width:700px){.utility-in{height:34px;gap:10px}.open-access-link{font-size:9px}.oa-mark{width:17px;height:17px}.language-switch{font-size:11px}.search-btn{margin-left:0}}
